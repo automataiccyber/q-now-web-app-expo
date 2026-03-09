@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Patient Details | Q-Now</title>
+  <style>
+    :root {
+      --primary: #0077cc;
+      --primary-dark: #005fa3;
+      --accent: #00aaff;
+      --light-bg: #f5f7fa;
+      --card-bg: #ffffff;
+      --text: #333;
+      --text-light: #555;
+      --shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+      --radius: 10px;
+      --transition: all 0.25s ease;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: var(--light-bg);
+      color: var(--text);
+      animation: fadeIn 0.5s ease;
+      padding-top: 65px;
+    }
+
+    header {
+      background: var(--primary);
+      color: white;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: var(--shadow);
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      width: 100%;
+      box-sizing: border-box;
+      flex-wrap: wrap;
+    }
+
+    header h2 {
+      margin: 0;
+      font-size: 1.3rem;
+      letter-spacing: 0.3px;
+      flex: 0 0 auto;
+    }
+
+    header a {
+      color: white;
+      text-decoration: none;
+      transition: var(--transition);
+      white-space: nowrap;
+      font-size: 0.9rem;
+    }
+
+    header a:hover {
+      color: var(--accent);
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 30px auto;
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 30px;
+      box-shadow: var(--shadow);
+      animation: fadeUp 0.6s ease;
+    }
+
+    h1 {
+      color: var(--primary-dark);
+      margin-bottom: 5px;
+    }
+
+    .patient-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 20px;
+      border-bottom: 2px solid var(--primary);
+      margin-bottom: 25px;
+    }
+
+    .patient-name {
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .patient-photo-section {
+      text-align: center;
+      padding: 20px;
+      background: var(--light-bg);
+      border-radius: var(--radius);
+      margin-bottom: 30px;
+    }
+
+    .patient-photo {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: #ddd;
+      margin: 0 auto 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      color: var(--primary);
+      border: 3px solid var(--primary);
+    }
+
+    .photo-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .detail-section {
+      margin-bottom: 30px;
+    }
+
+    .section-title {
+      color: var(--primary-dark);
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 15px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .info-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .info-label {
+      font-weight: 600;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+
+    .info-value {
+      color: var(--text-light);
+      padding: 10px;
+      background: var(--light-bg);
+      border-radius: 5px;
+      border-left: 3px solid var(--primary);
+      word-break: break-word;
+    }
+
+    .full-width {
+      grid-column: 1 / -1;
+    }
+
+    .records-container {
+      background: var(--light-bg);
+      border-radius: var(--radius);
+      padding: 15px;
+      margin-bottom: 15px;
+      border-left: 4px solid var(--primary);
+    }
+    .section-header{cursor:pointer;display:flex;justify-content:space-between;align-items:center;}
+    .section-toggle{transition:transform .2s;}
+    .section-toggle.collapsed{transform:rotate(-90deg);}
+    .section-content.collapsed{display:none;}
+
+    .record-item {
+      background: white;
+      padding: 12px;
+      margin-bottom: 10px;
+      border-radius: 5px;
+      border: 1px solid #ddd;
+    }
+
+    .record-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .no-records {
+      text-align: center;
+      padding: 20px;
+      color: var(--text-light);
+      font-style: italic;
+    }
+
+    .record-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 15px;
+      padding-top: 15px;
+      border-top: 1px solid #eee;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 1px solid #eee;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: var(--transition);
+    }
+
+    .btn.back {
+      background: #6c757d;
+      color: white;
+    }
+
+    .btn.back:hover {
+      background: #5a6268;
+    }
+
+    .btn.add {
+      background: #28a745;
+      color: white;
+    }
+
+    .btn.add:hover {
+      background: #218838;
+    }
+
+    .loading {
+      text-align: center;
+      padding: 40px;
+      color: var(--text-light);
+    }
+
+    .spinner {
+      border: 3px solid var(--light-bg);
+      border-top: 3px solid var(--primary);
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 20px;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #777;
+      font-size: 0.9rem;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h2>Q-Now Patient Details</h2>
+    <a href="Search.html">← Back to Search</a>
+  </header>
+
+  <div class="container">
+    <div id="loading" class="loading">
+      <div class="spinner"></div>
+      <p>Loading patient information...</p>
+    </div>
+
+    <div id="content" style="display: none;">
+      <div class="patient-header">
+        <div>
+          <h1 id="patientName">Patient Name</h1>
+        </div>
+      </div>
+
+      <!-- Contact Information -->
+      <div class="detail-section">
+        <div class="section-title">Contact Information</div>
+        <div class="info-grid">
+          <div class="info-item">
+            <span class="info-label">Email Address</span>
+            <span class="info-value" id="email">-</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Contact Number</span>
+            <span class="info-value" id="contact">-</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Medical Information -->
+      <div class="detail-section">
+        <div class="section-title">Medical Information</div>
+        <div class="info-grid">
+          <div class="info-item">
+            <span class="info-label">Patient Status</span>
+            <span class="info-value" id="healthInfo">-</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- System Information -->
+      <div class="detail-section">
+        <div class="section-title">System Information</div>
+        <div class="info-grid">
+          <div class="info-item">
+            <span class="info-label">Patient ID</span>
+            <span class="info-value" id="patientId">-</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Queue Records Section (collapsible) -->
+      
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 Q-Now. All rights reserved.</p>
+  </footer>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyA-VDEzKeVVpOwE7rds6ofNsKvxK3mWIlE",
+      authDomain: "q-now-7d98a.firebaseapp.com",
+      databaseURL: "https://q-now-7d98a-default-rtdb.asia-southeast1.firebasedatabase.app/",
+      projectId: "q-now-7d98a",
+      storageBucket: "q-now-7d98a.firebasestorage.app",
+      messagingSenderId: "72096271594",
+      appId: "1:72096271594:web:b86777a11af444aac49b93"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const patientUid = urlParams.get("uid");
+    const estId = urlParams.get("estId") || localStorage.getItem("currentEstablishmentId");
+    let currentPatient = null;
+
+    // collapse toggle helper
+    function toggleSection(header) {
+      const content = header.nextElementSibling;
+      content.classList.toggle("collapsed");
+      const toggle = header.querySelector(".section-toggle");
+      toggle.classList.toggle("collapsed");
+    }
+
+    if (!patientUid) {
+      document.getElementById("loading").innerHTML = "<p>❌ No patient ID provided.</p>";
+    } else {
+      loadPatientDetails();
+    }
+
+    function loadPatientDetails() {
+      db.ref(`patients/${patientUid}`).once("value")
+        .then(snapshot => {
+          if (!snapshot.exists()) {
+            document.getElementById("loading").innerHTML = "<p>❌ Patient not found.</p>";
+            return;
+          }
+
+          currentPatient = snapshot.val();
+          displayPatientDetails();
+        })
+        .catch(err => {
+          document.getElementById("loading").innerHTML = `<p>❌ Error: ${err.message}</p>`;
+        });
+    }
+
+    function displayPatientDetails() {
+      document.getElementById("loading").style.display = "none";
+      document.getElementById("content").style.display = "block";
+
+      document.getElementById("patientName").textContent = currentPatient.name || "N/A";
+      document.getElementById("email").textContent = currentPatient.email || "N/A";
+      document.getElementById("contact").textContent = currentPatient.contactNumber || "N/A";
+      
+      // Display priority patient status with updated terminology
+      let priorityReasons = [];
+      if (currentPatient.pwd) priorityReasons.push("PWD");
+      if (currentPatient.senior) priorityReasons.push("Senior");
+      if (currentPatient.severecon) priorityReasons.push("Severe Condition");
+      
+      let priorityStatus = "Non-Priority Patient";
+      if (priorityReasons.length > 0) {
+        priorityStatus = "Priority Patient: " + priorityReasons.join(", ");
+      }
+      document.getElementById("healthInfo").textContent = priorityStatus;
+      
+      document.getElementById("patientId").textContent = patientUid;
+      
+      // Load queue records from arrivals data
+      loadQueueRecords();
+      
+      // ensure queue section visible by default
+      document.getElementById("queueRecordsContainer").classList.remove("collapsed");
+    }
+    
+    function loadQueueRecords() {
+      if (!estId) {
+        console.warn("No establishment context available. estId:", estId);
+        document.getElementById("queueRecords").innerHTML = '<div class="no-records">Establishment context not available for queue records.</div>';
+        return;
+      }
+      
+      console.log("Loading queue records for patient:", patientUid, "at establishment:", estId);
+      
+      db.ref(`establishments/${estId}/arrivals`).once("value").then(snap => {
+        const queueRecords = document.getElementById("queueRecords");
+        const arrivals = snap.val() || {};
+        
+        console.log("Arrivals data:", arrivals);
+        
+        // Filter arrivals for current patient
+        const patientArrivals = Object.entries(arrivals)
+          .filter(([arrivalId, arrivalData]) => {
+            console.log("Checking arrival:", arrivalId, "with uid:", arrivalData?.uid, "against patient:", patientUid);
+            return arrivalData && arrivalData.uid === patientUid;
+          })
+          .sort(([, a], [, b]) => (b.timestamp || 0) - (a.timestamp || 0));
+        
+        console.log("Filtered patient arrivals:", patientArrivals);
+        
+        if (patientArrivals.length === 0) {
+          queueRecords.innerHTML = '<div class="no-records">No queue records found.</div>';
+          return;
+        }
+        
+        queueRecords.innerHTML = patientArrivals.map(([arrivalId, arrival]) => {
+          const arrivalDate = new Date(arrival.timestamp || 0);
+          const dateStr = arrivalDate.toLocaleDateString();
+          const timeStr = arrivalDate.toLocaleTimeString();
+          const statusRaw = arrival.status || 'ongoing';
+          const statusCap = statusRaw.charAt(0).toUpperCase() + statusRaw.slice(1);
+          
+          return `
+            <div class="record-item">
+              <strong>Patient Name:</strong> ${currentPatient.name || "N/A"}<br/>
+              <strong>Patient ID:</strong> ${patientUid}<br/>
+              <strong>Date of Arrival:</strong> ${dateStr}<br/>
+              <strong>Time of Arrival:</strong> ${timeStr}<br/>
+              <strong>Status:</strong> ${statusCap}
+            </div>
+          `;
+        }).join("");
+      }).catch(err => {
+        console.error("Error loading queue records:", err);
+        document.getElementById("queueRecords").innerHTML = '<div class="no-records">Error loading queue records.</div>';
+      });
+    }
+
+
+  </script>
+</body>
+</html>
