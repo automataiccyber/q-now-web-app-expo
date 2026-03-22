@@ -135,6 +135,7 @@ This project is proprietary software. All rights reserved.
 ## 📞 Contact
 
 For support or inquiries:
+- **Email**: lieldarrenfajutagana@gmail.com
 - **Developer**: Liel Darren Fajutagana
 
 ---
